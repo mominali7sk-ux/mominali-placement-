@@ -9,6 +9,7 @@ _DB_PATH = str(Path(__file__).parent.parent.parent / "data.db")
 def _get_connection() -> sqlite3.Connection:
     conn = sqlite3.connect(_DB_PATH, check_same_thread=False)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
 
